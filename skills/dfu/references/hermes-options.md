@@ -18,6 +18,13 @@ Read current official Hermes documentation and inspect the relevant live state f
 - **Custom tool or service:** use only for a proved gap that the supported options above do not solve; keep it bounded and removable.
 - **Hermes core patch:** last resort, with focused tests, rollback, an upstream path when practical, and a removal trigger.
 
+## Rolling out a shared skill
+
+1. Name the canonical package, maintainer and affected profiles. Share only the required package; a shared writable directory is not a security boundary.
+2. Check actual skill resolution in each affected profile and relevant project. Trusted project, profile-local and `skills.create_dir` copies can shadow `skills.external_dirs`. Inspect supporting files too, not just `SKILL.md` or its version.
+3. Reconcile useful differences and retire only approved duplicates. Keep rollback copies outside skill discovery. Do not add a sync job to keep multiple sources in agreement.
+4. In each affected profile, use the native skill index and `skill_view` to confirm the resolved source, then load a linked file. That proves discovery and loading, not adoption by a conversation already in progress. Verify adoption separately with an explicit reload or the next relevant run.
+
 ## Reject the plan when
 
 - it chooses an implementation before inspecting current documentation and live setup;
